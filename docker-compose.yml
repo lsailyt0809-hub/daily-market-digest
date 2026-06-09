@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  ai-invest-agent:
+    build: .
+    container_name: ai-invest-daily
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Shanghai
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://api.deepseek.com/v1}
+      - DEEPSEEK_MODEL=${DEEPSEEK_MODEL:-deepseek-v4-flash}
+      - NEWS_SOURCES=${NEWS_SOURCES}
+      - WECHAT_APP_ID=${WECHAT_APP_ID}
+      - WECHAT_APP_SECRET=${WECHAT_APP_SECRET}
+    volumes:
+      - ./outputs:/app/outputs

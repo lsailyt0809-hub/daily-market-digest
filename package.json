@@ -1,0 +1,25 @@
+{
+  "name": "ai-invest-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test:daily": "tsx src/index.ts",
+    "run:daily": "tsx src/index.ts --run-now",
+    "start:now": "tsx src/index.ts --run-now"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "node-cron": "^4.2.1",
+    "openai": "^4.54.0",
+    "rss-parser": "^3.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3"
+  }
+}
